@@ -25,8 +25,24 @@ public partial class MainWindow : Window
     private void ComecarSortear(object sender, RoutedEventArgs e)
     {
         string numeroDigitado = tbNumeroEscolhido.Text;
-        int numeroDigitadoConvertido = Convert.ToInt32(numeroDigitado);
-        
+
+
+        int numeroDigitadoConvertido;
+        try
+        {
+            numeroDigitadoConvertido = Convert.ToInt32(numeroDigitado);
+        }
+        catch (FormatException)
+        {
+            MessageBox.Show("O número digitado entre 0 e 10.", "Erro!");
+            return;
+        }
+        catch (OverflowException)
+        {
+            MessageBox.Show("Erro! O número digitado é maior que o número suportado");
+            return;
+        }
+
         // 11: True && True: True
         if (numeroDigitadoConvertido < 0 || numeroDigitadoConvertido > 10)
         {
@@ -37,14 +53,14 @@ public partial class MainWindow : Window
         int numeroEscolhidoMaquina;
         var sorteador = new Random();
         int contador = 0;
-        
+
         do
         {
             numeroEscolhidoMaquina = sorteador.Next(0, 11);
             MessageBox.Show(
                 $"O usuário escolheu {numeroDigitadoConvertido} e a máquina escolheu {numeroEscolhidoMaquina}");
             contador++;
-        } while (numeroEscolhidoMaquina !=numeroDigitadoConvertido);
+        } while (numeroEscolhidoMaquina != numeroDigitadoConvertido);
 
         MessageBox.Show($"O computador sorteou {contador} vezes");
     }
@@ -54,9 +70,6 @@ public partial class MainWindow : Window
         if (e.Key == Key.Enter)
         {
             ComecarSortear(sender, e);
-        } 
-            
+        }
     }
-   
-    
 }
